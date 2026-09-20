@@ -4,10 +4,10 @@
 
 **Instant sound stop button for Myinstants.com**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat-square)](../../releases/latest)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat-square)](https://github.com/BigFloppa9/myinstants-mute-button/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Tampermonkey%20%2F%20Violentmonkey-brightgreen?style=flat-square)](https://www.tampermonkey.net/)
-[![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](../LICENSE)
-[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-install-red?style=flat-square)](https://greasyfork.org/ru/scripts/580582-myinstants-mute-button)
+[![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](LICENSE)
+[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-install-red?style=flat-square)](https://greasyfork.org/en/scripts/580582-myinstants-mute-button)
 
 **🌍 Language:** [Русский](README.md) · **English**
 
@@ -20,11 +20,11 @@ A userscript for [Myinstants.com](https://www.myinstants.com), the instant sound
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="../assets/images/screenshot-widget.png" width="260" alt="MUTE button on the page"><br>
+<img src="images/screenshot-widget.png" width="260" alt="MUTE button on the page"><br>
 <sub>Button on the page</sub>
 </td>
 <td align="center" width="50%">
-<img src="../assets/images/screenshot-settings.png" width="260" alt="Settings panel"><br>
+<img src="images/screenshot-settings.png" width="260" alt="Settings panel"><br>
 <sub>Settings panel</sub>
 </td>
 </tr>
@@ -54,7 +54,7 @@ A userscript for [Myinstants.com](https://www.myinstants.com), the instant sound
 ### Manual
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/)
-2. Download [`MyinstantsMute.user.js`](../../releases/latest)
+2. Download [`MyinstantsMute.user.js`](https://raw.githubusercontent.com/BigFloppa9/myinstants-mute-button/main/MyinstantsMute.user.js)
 3. Drag the file into your browser, Tampermonkey will prompt the install
 
 ## Usage

@@ -4,9 +4,9 @@
 
 **Кнопка мгновенной остановки звука для Myinstants.com**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat-square)](../../releases/latest)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue?style=flat-square)](https://github.com/BigFloppa9/myinstants-mute-button/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Tampermonkey%20%2F%20Violentmonkey-brightgreen?style=flat-square)](https://www.tampermonkey.net/)
-[![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](../LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](LICENSE)
 [![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-install-red?style=flat-square)](https://greasyfork.org/ru/scripts/580582-myinstants-mute-button)
 
 **🌍 Язык / Language:** **Русский** · [English](README_en.md)
@@ -20,11 +20,11 @@
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="../assets/images/screenshot-widget.png" width="260" alt="Кнопка MUTE на странице"><br>
+<img src="images/screenshot-widget.png" width="260" alt="Кнопка MUTE на странице"><br>
 <sub>Кнопка на странице</sub>
 </td>
 <td align="center" width="50%">
-<img src="../assets/images/screenshot-settings.png" width="260" alt="Панель настроек"><br>
+<img src="images/screenshot-settings.png" width="260" alt="Панель настроек"><br>
 <sub>Панель настроек</sub>
 </td>
 </tr>
@@ -54,7 +54,7 @@
 ### Вручную
 
 1. Установи [Tampermonkey](https://www.tampermonkey.net/)
-2. Скачай [`MyinstantsMute.user.js`](../../releases/latest)
+2. Скачай [`MyinstantsMute.user.js`](https://raw.githubusercontent.com/BigFloppa9/myinstants-mute-button/main/MyinstantsMute.user.js)
 3. Перетащи файл в окно браузера, Tampermonkey предложит установку
 
 ## Использование
