@@ -85,7 +85,7 @@
 
 ## Благодарности
 
-Регулятор громкости основан на скрипте [Adjust Instant-Buttons Sound Volume](https://greasyfork.org/ru/users/928242) автора Kamikaze (MIT), переоформленном под стиль этого проекта и встроенном в общую панель настроек.
+Регулятор громкости основан на скрипте [Adjust Instant-Buttons Sound Volume](https://greasyfork.org/en/scripts/465425-adjust-instant-buttons-sound-volume-myinstants) автора Kamikaze (MIT), переоформленном под стиль этого проекта и встроенном в общую панель настроек.
 
 ## Лицензия
 

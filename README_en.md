@@ -85,7 +85,7 @@ A userscript for [Myinstants.com](https://www.myinstants.com), the instant sound
 
 ## Credits
 
-The volume control is based on [Adjust Instant-Buttons Sound Volume](https://greasyfork.org/en/users/928242) by Kamikaze (MIT), restyled to match this project and merged into the shared settings panel.
+The volume control is based on [Adjust Instant-Buttons Sound Volume](https://greasyfork.org/en/scripts/465425-adjust-instant-buttons-sound-volume-myinstants) by Kamikaze (MIT), restyled to match this project and merged into the shared settings panel.
 
 ## License
 

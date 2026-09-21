@@ -3,8 +3,8 @@
 // @name:en      Myinstants MUTE Button
 // @namespace    http://tampermonkey.net/
 // @version      1.2.0
-// @description  Кнопка мгновенной остановки звука на Myinstants + удаление дублей кнопок + регулятор громкости (громкость: Kamikaze, https://greasyfork.org/ru/users/928242)
-// @description:en Instant sound stop button for Myinstants + duplicate button removal + volume control (volume feature by Kamikaze, https://greasyfork.org/ru/users/928242)
+// @description  Кнопка мгновенной остановки звука на Myinstants + удаление дублей кнопок + регулятор громкости (громкость: Kamikaze, https://greasyfork.org/en/scripts/465425-adjust-instant-buttons-sound-volume-myinstants)
+// @description:en Instant sound stop button for Myinstants + duplicate button removal + volume control (volume feature by Kamikaze, https://greasyfork.org/en/scripts/465425-adjust-instant-buttons-sound-volume-myinstants)
 // @author       BigFloppa9
 // @license      MIT
 // @match        https://www.myinstants.com/*
@@ -13,6 +13,12 @@
 // @grant        unsafeWindow
 // ==/UserScript==
 
+/*
+ * Код открытый - смотри, изучай, используй сколько хочешь.
+ * Автор: BigFloppa9 - https://github.com/BigFloppa9/myinstants-mute-button
+ * Публикуешь свою версию - укажи автора :)
+ */
+
 (function () {
   'use strict';
 
@@ -20,7 +26,7 @@
   const SHADOW_URL = 'https://www.myinstants.com/media/images/transparent_button_small_shadow.png';
 
   const BASE = { w:94, h:89, bgW:86, bgH:84, mt:3, ml:3, sprTotalW:208, sprTotalH:99 };
-  const SETTINGS_MIN_WIDTH = 185; // ширина рамки — всегда как у развёрнутой панели настроек
+  const SETTINGS_MIN_WIDTH = 185;
 
   const DEF = { btnColor:'#c0392b', btnText:'MUTE', hotkey:'q',
                 fixedSize:false, posXRatio:1.0, posYRatio:0.0, collapsed:false,
@@ -63,7 +69,6 @@
       box-shadow: 0 6px 28px rgba(0,0,0,0.7);
       overflow: visible;
     }
-    /* Шапка */
     #mi-bar {
       display: flex;
       align-items: center;
@@ -96,7 +101,6 @@
     }
     #mi-collapse:hover { color: #fff; }
 
-    /* Тело — точно как .instant на сайте */
     #mi-body {
       padding: 6px 6px 2px;
       box-sizing: border-box;
@@ -105,20 +109,17 @@
       align-items: center;
     }
 
-    /* Обёртка кнопки — position:relative как .instant */
     #mi-btn-wrap {
       position: relative;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    /* Слой 1: цветной круг — position:absolute, top:3, left:3 как .small-button-background */
     #mi-circle {
       position: absolute;
       border-radius: 50%;
     }
 
-    /* Слой 2: кнопка-спрайт — position:absolute, top:0, left:0 как .small-button */
     #mi-sprite {
       position: absolute;
       top: 0; left: 0;
@@ -129,7 +130,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Слой 3: тень — как .small-button-shadow, стоит ПОСЛЕ спрайта в DOM как на сайте */
     #mi-shadow {
       display: block;
       background-repeat: no-repeat;
@@ -137,7 +137,6 @@
       flex-shrink: 0;
     }
 
-    /* Текст под кнопкой — как .instant-link */
     #mi-link-text {
       font-size: 14px;
       text-decoration: none;
@@ -150,7 +149,6 @@
       cursor: pointer;
     }
     #mi-link-text:hover { color: #fff; }
-    /* Настройки — label сверху, input снизу */
     .mi-col { display: flex; flex-direction: column; gap: 3px; margin-bottom: 7px; }
     .mi-col label { font-size: 11px; color: rgba(255,255,255,0.55); }
     .mi-row { display: flex; gap: 10px; margin-bottom: 7px; }
@@ -198,7 +196,6 @@
       animation: mi-pulse .65s infinite alternate;
     }
 
-    /* Настройки */
     #mi-settings {
       border-top: 1px solid rgba(255,255,255,0.07);
       padding: 9px 9px 7px;
@@ -256,7 +253,6 @@
     }
     .mi-credit a:hover { color: rgba(255,255,255,0.7); text-decoration: underline; }
 
-    /* Flash при нажатии мьют */
     @keyframes mi-mute-flash {
       0%   { opacity:1; }
       35%  { opacity:0.2; }
@@ -324,7 +320,7 @@
           <input type="text" id="mi-hk-col" readonly>
         </div>
         <button id="mi-save">${T.saveBtn}</button>
-        <div class="mi-credit">Volume by: <a href="https://greasyfork.org/ru/users/928242" target="_blank" rel="noopener">Kamikaze</a></div>
+        <div class="mi-credit">Volume by: <a href="https://greasyfork.org/en/scripts/465425-adjust-instant-buttons-sound-volume-myinstants" target="_blank" rel="noopener">Kamikaze</a></div>
         <div class="mi-credit">By: <a href="https://github.com/BigFloppa9" target="_blank" rel="noopener">Bigfloppa9</a></div>
       </div>
     </div>
@@ -555,27 +551,68 @@
   });
   document.addEventListener('mouseup', () => { if(drag){drag=false; savePos();} });
 
-  colBtn.addEventListener('click', () => {
-    cfg.collapsed = !cfg.collapsed;
-    body.style.display = cfg.collapsed ? 'none' : '';
-    if (cfg.collapsed) settingsBox.style.display = 'none';
-    colBtn.textContent = cfg.collapsed ? '+' : '−';
+  let settingsOpenBeforeCollapse = false;
+  let gearOpenedFromCollapsed = false;
+
+  function populateSettingsFields() {
+    cfgColor.value = cfg.btnColor;
+    cfgText.value = cfg.btnText;
+    hkInput.value = cfg.hotkey.toUpperCase();
+    hkInput.classList.remove('listening');
+    volStepInput.value = String(nearestStepOption(Math.round((cfg.volStep || 0.05) * 100)));
+    syncVolumeUI();
+  }
+
+  function collapseWidget() {
+    settingsOpenBeforeCollapse = settingsBox.style.display !== 'none';
+    cfg.collapsed = true;
+    body.style.display = 'none';
+    settingsBox.style.display = 'none';
+    colBtn.textContent = '+';
     save('collapsed', cfg.collapsed);
+    applyFrameWidth();
     requestAnimationFrame(savePos);
+  }
+
+  function expandWidget(withSettings) {
+    cfg.collapsed = false;
+    body.style.display = '';
+    colBtn.textContent = '−';
+    if (withSettings) {
+      populateSettingsFields();
+      settingsBox.style.display = 'block';
+    } else {
+      settingsBox.style.display = 'none';
+    }
+    save('collapsed', cfg.collapsed);
+    applyFrameWidth();
+    requestAnimationFrame(savePos);
+  }
+
+  colBtn.addEventListener('click', () => {
+    if (cfg.collapsed) {
+      expandWidget(settingsOpenBeforeCollapse);
+    } else {
+      collapseWidget();
+    }
   });
 
   gearBtn.addEventListener('click', () => {
+    if (cfg.collapsed) {
+      gearOpenedFromCollapsed = true;
+      expandWidget(true);
+      return;
+    }
     const open = settingsBox.style.display !== 'none';
+    if (open && gearOpenedFromCollapsed) {
+      gearOpenedFromCollapsed = false;
+      collapseWidget();
+      return;
+    }
     if (open) {
       settingsBox.style.display = 'none';
     } else {
-      cfgColor.value   = cfg.btnColor;
-      cfgText.value    = cfg.btnText;
-      hkInput.value    = cfg.hotkey.toUpperCase();
-      hkInput.classList.remove('listening');
-      volStepInput.value = String(nearestStepOption(Math.round((cfg.volStep || 0.05) * 100)));
-      syncVolumeUI();
-      if (cfg.collapsed) body.style.display = '';
+      populateSettingsFields();
       settingsBox.style.display = 'block';
     }
     applyFrameWidth();
